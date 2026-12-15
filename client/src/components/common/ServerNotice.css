@@ -3,7 +3,8 @@
   min-height: 100dvh;
   display: grid;
   place-items: center;
-  padding: clamp(12px, 3vw, 40px);
+  padding: clamp(8px, 2dvh, 28px);
+  grid-template-columns: minmax(0, 1fr);
   background: linear-gradient(120deg, #082752de, #07598599 60%, #07574ab3),
     url('/hospital_building_new.jpg') center / cover;
   color: var(--text-secondary);
@@ -12,7 +13,7 @@
 }
 
 .server-notice article {
-  width: min(100%, 650px);
+  width: min(100%, 690px);
   min-width: 0;
   background: white;
   border-radius: 22px;
@@ -35,7 +36,8 @@
 }
 .notice-brand img { border-radius: 50%; background: white; padding: 3px; flex: none; }
 .notice-brand strong { display: block; color: white; font-size: clamp(.93rem, 3vw, 1.12rem); letter-spacing: .015em; }
-.notice-body { display: grid; gap: 14px; padding: 24px var(--gutter); }
+.notice-body:not([hidden]) { display: grid; gap: clamp(8px, 1.7dvh, 16px); padding: clamp(12px, 2.6dvh, 26px) var(--gutter); }
+.notice-links { display: grid; gap: inherit; }
 .notice-label {
   display: flex;
   align-items: center;
@@ -89,7 +91,7 @@
   color: #475569;
   cursor: pointer;
 }
-.notice-admin form { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 4px 0 16px; }
+.notice-admin form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 4px 0 16px; }
 .notice-admin label, .notice-admin [role="alert"] { grid-column: 1 / -1; font-weight: 600; }
 .notice-admin input { min-width: 0; width: 100%; border-radius: 9px; border: 1px solid #94a3b8; padding: 10px; font-size: 1rem; }
 .notice-admin form button { background: var(--brand-blue); color: white; border-radius: 9px; padding: 0 16px; }
@@ -99,6 +101,41 @@
   .notice-brand img { width: 46px; }
   .server-notice a svg:first-child { display: none; }
   .server-notice a { gap: 6px; }
-  .notice-admin form { grid-template-columns: 1fr; }
-  .notice-admin form button { width: 100%; }
+  .notice-admin form button { padding-inline: 10px; }
+}
+@media (max-height: 700px), (max-width: 480px) {
+  .server-notice { line-height: 1.4; }
+  .notice-brand { padding-block: 12px; }
+  .notice-brand img { width: 46px; }
+  .server-notice a { padding-block: 10px; }
+  .notice-admin { padding-block: 0; }
+}
+@media (max-height: 620px) {
+  .server-notice { padding: 6px; --gutter: 14px; font-size: .93rem; }
+  .notice-brand { padding-block: 7px; }
+  .notice-body:not([hidden]) { gap: 7px; padding-block: 9px; }
+  .server-notice h1 { font-size: 1.25rem; }
+  .server-notice a { padding-block: 6px; }
+  .notice-note { font-size: .86rem; }
+}
+@media (orientation: landscape) and (max-height: 510px) {
+  .server-notice article { width: min(100%, 940px); }
+  .notice-body:not([hidden]) { grid-template-columns: 1fr 1.15fr; column-gap: 16px; align-items: center; }
+  .notice-label, .notice-body h1, .notice-body p { grid-column: 1; }
+  .notice-links { grid-column: 2; grid-row: 1 / 4; }
+  .notice-note { grid-column: 1 / -1; justify-content: center; }
+  .server-notice a svg:first-child { display: none; }
+  .server-notice a { gap: 4px; padding-inline: 8px; }
+  .server-notice a strong { font-size: 1rem; }
+}
+@media (orientation: landscape) and (max-height: 360px) {
+  .notice-note { display: none; }
+  .server-notice a svg { display: none; }
+  .notice-label { display: none; }
+  .notice-brand img { width: 34px; }
+  .notice-brand { line-height: 1.2; }
+  .notice-body h1 { margin: 0; font-size: 1.1rem; }
+  .notice-links { grid-row: 1 / 3; }
+  .notice-body:not([hidden]) { gap: 5px 12px; padding-block: 6px; }
+  .server-notice { line-height: 1.3; }
 }

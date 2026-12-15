@@ -44,16 +44,16 @@ export default function ServerNotice({ onUnlock }) {
 
   return (
     <main className="server-notice">
-      <article aria-labelledby="notice-title">
+      <article aria-labelledby={expanded ? 'notice-auth' : 'notice-title'}>
         <div className="notice-brand">
           <img src="/logo.png" width="60" height="60" alt="" />
           <div>Sở Y tế Thành phố Đồng Nai<strong>Trung tâm Y tế khu vực Bình Long</strong></div>
         </div>
-        <div className="notice-body">
+        <div className="notice-body" hidden={expanded}>
           <div className="notice-label">Thông báo</div>
-          <h1 id="notice-title">Thay đổi địa chỉ truy cập<br />Hệ thống báo cáo giao ban</h1>
-          <p>Trung tâm Y tế khu vực Bình Long trân trọng thông báo việc chuyển Hệ thống báo cáo giao ban từ Vercel và Aiven về máy chủ nội bộ của Trung tâm.</p>
-          <p>Kính đề nghị các khoa, phòng <strong>kết nối mạng nội bộ</strong> và sử dụng địa chỉ chính dưới đây để truy cập hệ thống.</p>
+          <h1 id="notice-title">Thay đổi địa chỉ truy cập</h1>
+          <p><strong>Hệ thống báo cáo giao ban</strong> chuyển từ Vercel và Aiven về máy chủ của Trung tâm. Kính đề nghị các khoa, phòng kết nối mạng nội bộ để truy cập.</p>
+          <div className="notice-links">
           <a className="notice-primary" href={primary}>
             <FaGlobeAsia aria-hidden="true" />
             <span>Địa chỉ chính<strong>{primary}</strong></span>
@@ -64,15 +64,16 @@ export default function ServerNotice({ onUnlock }) {
             <span>Địa chỉ dự phòng<strong>{backup}</strong></span>
             <FaArrowRight aria-hidden="true" />
           </a>
-          <div className="notice-note"><FaNetworkWired aria-hidden="true" />Chỉ dùng địa chỉ dự phòng khi không truy cập được địa chỉ chính.</div>
+          </div>
+          <div className="notice-note"><FaNetworkWired aria-hidden="true" />Nếu địa chỉ chính không mở được, vui lòng dùng địa chỉ dự phòng.</div>
         </div>
         <div className="notice-admin">
-          <button type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)} disabled={pending}>
-            <FaLock aria-hidden="true" /> Đóng thông báo dành cho quản trị viên
+          <button type="button" aria-expanded={expanded} onClick={() => { setError(''); setExpanded(!expanded); }} disabled={pending}>
+            <FaLock aria-hidden="true" /> {expanded ? 'Quay lại thông báo' : 'Đóng thông báo (quản trị viên)'}
           </button>
           {expanded && (
             <form onSubmit={unlock}>
-              <label htmlFor="notice-password">Mật khẩu quản trị viên</label>
+              <label id="notice-auth" htmlFor="notice-password">Mật khẩu quản trị viên</label>
               <input id="notice-password" name="password" type="password" autoComplete="off" required autoFocus
                 readOnly={pending} aria-invalid={!!error} onChange={() => setError('')} />
               <button type="submit" disabled={pending}>{pending ? 'Đang xác thực…' : 'Xác nhận'}</button>
