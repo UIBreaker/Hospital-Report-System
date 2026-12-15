@@ -1,0 +1,96 @@
+.server-notice {
+  margin: auto;
+  width: min(560px, 94vw);
+  max-height: 92dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: var(--radius-xl);
+  background: white;
+  color: var(--text-secondary);
+  font: 1rem/1.55 var(--font-main);
+  box-shadow: 0 24px 80px #06193855;
+}
+
+.server-notice::backdrop {
+  background: rgb(8 32 65 / 62%);
+  backdrop-filter: blur(5px);
+}
+
+.server-notice__heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px clamp(14px, 4vw, 28px);
+  color: var(--brand-blue);
+  background: linear-gradient(110deg, #eff6ff, #f0fdfa);
+  border-bottom: 1px solid #dbeafe;
+  border-top: 5px solid #0d9488;
+}
+
+.server-notice__heading span {
+  display: block;
+  color: #0369a1;
+  font-size: .9rem;
+}
+
+.server-notice__heading button {
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  flex: 0 0 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: white;
+  color: var(--brand-blue);
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.server-notice__body {
+  display: grid;
+  gap: 14px;
+  padding: clamp(16px, 4vw, 28px);
+}
+
+.server-notice h2 {
+  font-size: clamp(1.3rem, 4vw, 1.6rem);
+  line-height: 1.25;
+  color: var(--brand-blue);
+  text-wrap: balance;
+}
+
+.server-notice a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: .95rem;
+  overflow-wrap: anywhere;
+}
+
+.server-notice a strong {
+  display: block;
+  font-size: clamp(1rem, 3.6vw, 1.2rem);
+}
+
+.server-notice .server-notice__primary {
+  background: linear-gradient(110deg, #0f2c59, #0369a1);
+  color: white;
+}
+
+.server-notice .server-notice__backup {
+  background: var(--brand-blue-subtle);
+  color: var(--brand-blue);
+  border: 1px solid #bfdbfe;
+}
+
+.server-notice a:hover strong { text-decoration: underline; }
+.server-notice :focus-visible { outline: 3px solid #0d9488; outline-offset: 3px; }
+.server-notice__note { display: flex; gap: 10px; font-size: .93rem; }
+.server-notice__note svg { margin-top: .25em; color: #0f766e; }
+.server-notice svg { flex-shrink: 0; }

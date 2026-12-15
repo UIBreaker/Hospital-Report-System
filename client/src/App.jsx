@@ -5,6 +5,7 @@ import ProtectedRoute from './components/common/ProtectedRoute';
 import ErrorBoundary from './components/common/ErrorBoundary';
 import MedicalLoader from './components/common/MedicalLoader';
 import ScrollToTopButton from './components/common/ScrollToTopButton';
+import ServerNotice from './components/common/ServerNotice';
 import { Analytics } from '@vercel/analytics/react';
 
 const LoginPage = lazy(() => import('./pages/LoginPage'));
@@ -30,6 +31,7 @@ const PageLoadingFallback = () => (
 function App() {
   return (
     <ErrorBoundary>
+      <ServerNotice />
       <AuthProvider>
         <Router>
           <Suspense fallback={<PageLoadingFallback />}>
