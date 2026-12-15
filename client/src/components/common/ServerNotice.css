@@ -1,96 +1,104 @@
 .server-notice {
-  margin: auto;
-  width: min(560px, 94vw);
-  max-height: 92dvh;
-  overflow: auto;
-  overscroll-behavior: contain;
-  border: 0;
-  border-radius: var(--radius-xl);
-  background: white;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 3vw, 40px);
+  background: linear-gradient(120deg, #082752de, #07598599 60%, #07574ab3),
+    url('/hospital_building_new.jpg') center / cover;
   color: var(--text-secondary);
   font: 1rem/1.55 var(--font-main);
+  --gutter: clamp(18px, 4vw, 38px);
+}
+
+.server-notice article {
+  width: min(100%, 650px);
+  min-width: 0;
+  background: white;
+  border-radius: 22px;
+  overflow: hidden;
   box-shadow: 0 24px 80px #06193855;
 }
 
-.server-notice::backdrop {
-  background: rgb(8 32 65 / 62%);
-  backdrop-filter: blur(5px);
-}
-
-.server-notice__heading {
+.notice-brand {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 18px clamp(14px, 4vw, 28px);
-  color: var(--brand-blue);
-  background: linear-gradient(110deg, #eff6ff, #f0fdfa);
-  border-bottom: 1px solid #dbeafe;
-  border-top: 5px solid #0d9488;
+  gap: 16px;
+  padding: 20px var(--gutter);
+  background: linear-gradient(105deg, #0f2c59, #075985);
+  border-bottom: 4px solid #38d399;
+  color: #cbeaff;
+  text-transform: uppercase;
+  font-weight: 600;
+  font-size: .83rem;
+  letter-spacing: .05em;
 }
-
-.server-notice__heading span {
-  display: block;
-  color: #0369a1;
-  font-size: .9rem;
-}
-
-.server-notice__heading button {
-  display: grid;
-  place-items: center;
-  margin-left: auto;
-  flex: 0 0 44px;
-  height: 44px;
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  background: white;
-  color: var(--brand-blue);
-  cursor: pointer;
-  font-size: 1rem;
-}
-
-.server-notice__body {
-  display: grid;
-  gap: 14px;
-  padding: clamp(16px, 4vw, 28px);
-}
-
-.server-notice h2 {
-  font-size: clamp(1.3rem, 4vw, 1.6rem);
-  line-height: 1.25;
-  color: var(--brand-blue);
-  text-wrap: balance;
-}
-
-.server-notice a {
+.notice-brand img { border-radius: 50%; background: white; padding: 3px; flex: none; }
+.notice-brand strong { display: block; color: white; font-size: clamp(.93rem, 3vw, 1.12rem); letter-spacing: .015em; }
+.notice-body { display: grid; gap: 14px; padding: 24px var(--gutter); }
+.notice-label {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   gap: 10px;
-  padding: 13px 16px;
-  border-radius: 12px;
+  color: #047857;
+  text-transform: uppercase;
+  font-weight: 800;
+  font-size: .86rem;
+  letter-spacing: .14em;
+}
+.notice-label::before { content: ''; width: 32px; height: 3px; background: #10b981; }
+.server-notice h1 {
+  margin-top: -6px;
+  color: var(--brand-blue);
+  font-size: clamp(1.35rem, 4vw, 1.95rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+.server-notice a {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 14px clamp(10px, 3vw, 20px);
+  border-radius: 14px;
+  font-size: .93rem;
   font-weight: 600;
-  font-size: .95rem;
   overflow-wrap: anywhere;
 }
-
-.server-notice a strong {
-  display: block;
-  font-size: clamp(1rem, 3.6vw, 1.2rem);
-}
-
-.server-notice .server-notice__primary {
-  background: linear-gradient(110deg, #0f2c59, #0369a1);
-  color: white;
-}
-
-.server-notice .server-notice__backup {
-  background: var(--brand-blue-subtle);
-  color: var(--brand-blue);
-  border: 1px solid #bfdbfe;
-}
-
-.server-notice a:hover strong { text-decoration: underline; }
+.server-notice svg { flex: none; }
+.server-notice a svg:first-child { font-size: 1.4rem; }
+.server-notice a svg:last-child { margin-left: auto; }
+.server-notice a strong { display: block; font-size: clamp(1rem, 3vw, 1.25rem); }
+.server-notice .notice-primary { background: linear-gradient(110deg, #134581, #0369a1); color: white; }
+.server-notice .notice-backup { background: #f0f7ff; border: 1px solid #bfdbfe; color: var(--brand-blue); }
+.server-notice a:hover strong, .notice-admin > button:hover { text-decoration: underline; }
 .server-notice :focus-visible { outline: 3px solid #0d9488; outline-offset: 3px; }
-.server-notice__note { display: flex; gap: 10px; font-size: .93rem; }
-.server-notice__note svg { margin-top: .25em; color: #0f766e; }
-.server-notice svg { flex-shrink: 0; }
+.notice-note { display: flex; gap: 10px; font-size: .92rem; }
+.notice-note svg { margin-top: .25em; color: #0f766e; }
+.notice-admin { background: #f8fafc; border-top: 1px solid var(--border); padding: 5px var(--gutter); }
+.notice-admin button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  margin: auto;
+  border: 0;
+  font: 600 .91rem/1.4 var(--font-main);
+  background: transparent;
+  color: #475569;
+  cursor: pointer;
+}
+.notice-admin form { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 4px 0 16px; }
+.notice-admin label, .notice-admin [role="alert"] { grid-column: 1 / -1; font-weight: 600; }
+.notice-admin input { min-width: 0; width: 100%; border-radius: 9px; border: 1px solid #94a3b8; padding: 10px; font-size: 1rem; }
+.notice-admin form button { background: var(--brand-blue); color: white; border-radius: 9px; padding: 0 16px; }
+.notice-admin [role="alert"] { color: #b91c1c; }
+@media (max-width: 480px) {
+  .notice-brand { gap: 10px; }
+  .notice-brand img { width: 46px; }
+  .server-notice a svg:first-child { display: none; }
+  .server-notice a { gap: 6px; }
+  .notice-admin form { grid-template-columns: 1fr; }
+  .notice-admin form button { width: 100%; }
+}

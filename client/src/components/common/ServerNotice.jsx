@@ -1,50 +1,86 @@
-import React, { useEffect, useRef } from 'react';
-import { FaArrowRight, FaNetworkWired, FaTimes } from 'react-icons/fa';
+import React, { useState } from 'react';
+import { FaArrowRight, FaLock, FaNetworkWired, FaGlobeAsia, FaServer } from 'react-icons/fa';
 import './ServerNotice.css';
 
 const primary = 'https://giaoban-ttytbinhlong.local/';
 const backup = 'https://192.168.1.8:3019/';
+export const isInternalSite = () => [primary, backup].some(url => new URL(url).origin === window.location.origin);
 
-export default function ServerNotice() {
-  const dialog = useRef(null);
-  const internal = [primary, backup].some(url => new URL(url).origin === window.location.origin);
+export default function ServerNotice({ onUnlock }) {
+  const [expanded, setExpanded] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState('');
 
-  useEffect(() => {
-    const element = dialog.current;
-    if (!element) return;
-    element.showModal();
-    return () => element.close();
-  }, []);
-
-  if (internal) return null;
+  async function unlock(event) {
+    event.preventDefault();
+    if (pending) return;
+    const field = event.currentTarget.elements.password;
+    setPending(true);
+    setError('');
+    try {
+      const response = await fetch('/api/auth/unlock-notice', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: field.value }),
+        signal: AbortSignal.timeout(15000),
+      });
+      if (response.status === 429) {
+        setError('Đã vượt quá số lần thử. Vui lòng thử lại sau một phút.');
+      } else if ([400, 403].includes(response.status)) {
+        setError('Mật khẩu chưa đúng. Vui lòng nhập lại.');
+      } else if (response.ok && (await response.json()).unlocked === true) {
+        onUnlock();
+        return;
+      } else {
+        throw new Error();
+      }
+    } catch {
+      setError('Không thể xác thực với máy chủ. Vui lòng thử lại.');
+    } finally {
+      field.value = '';
+      setPending(false);
+    }
+  }
 
   return (
-    <dialog ref={dialog} className="server-notice" aria-labelledby="server-notice-title"
-      aria-describedby="server-notice-message" onKeyDown={event => event.stopPropagation()}>
-      <div className="server-notice__heading">
-        <img src="/logo.png" width="48" height="48" alt="" />
-        <div>
-          <strong>Trung tâm Y tế khu vực Bình Long</strong>
-          <span>Hệ thống báo cáo giao ban</span>
+    <main className="server-notice">
+      <article aria-labelledby="notice-title">
+        <div className="notice-brand">
+          <img src="/logo.png" width="60" height="60" alt="" />
+          <div>Sở Y tế Thành phố Đồng Nai<strong>Trung tâm Y tế khu vực Bình Long</strong></div>
         </div>
-        <button type="button" aria-label="Đóng thông báo" onClick={() => dialog.current.close()}>
-          <FaTimes aria-hidden="true" />
-        </button>
-      </div>
-      <div className="server-notice__body">
-        <h2 id="server-notice-title">Thông báo chuyển đổi máy chủ</h2>
-        <p id="server-notice-message">Trung tâm Y tế khu vực Bình Long trân trọng thông báo chuyển Hệ thống báo cáo giao ban từ Vercel và Aiven về máy chủ nội bộ của Trung tâm.</p>
-        <p>Kính đề nghị các khoa, phòng kết nối mạng nội bộ của Trung tâm và lưu địa chỉ chính dưới đây để truy cập hệ thống.</p>
-        <a className="server-notice__primary" href={primary}>
-          <span>Địa chỉ chính<strong>{primary}</strong></span>
-          <FaArrowRight aria-hidden="true" />
-        </a>
-        <a className="server-notice__backup" href={backup}>
-          <span>Địa chỉ dự phòng<strong>{backup}</strong></span>
-          <FaArrowRight aria-hidden="true" />
-        </a>
-        <p className="server-notice__note"><FaNetworkWired aria-hidden="true" />Chỉ sử dụng địa chỉ dự phòng khi không truy cập được địa chỉ chính.</p>
-      </div>
-    </dialog>
+        <div className="notice-body">
+          <div className="notice-label">Thông báo</div>
+          <h1 id="notice-title">Thay đổi địa chỉ truy cập<br />Hệ thống báo cáo giao ban</h1>
+          <p>Trung tâm Y tế khu vực Bình Long trân trọng thông báo việc chuyển Hệ thống báo cáo giao ban từ Vercel và Aiven về máy chủ nội bộ của Trung tâm.</p>
+          <p>Kính đề nghị các khoa, phòng <strong>kết nối mạng nội bộ</strong> và sử dụng địa chỉ chính dưới đây để truy cập hệ thống.</p>
+          <a className="notice-primary" href={primary}>
+            <FaGlobeAsia aria-hidden="true" />
+            <span>Địa chỉ chính<strong>{primary}</strong></span>
+            <FaArrowRight aria-hidden="true" />
+          </a>
+          <a className="notice-backup" href={backup}>
+            <FaServer aria-hidden="true" />
+            <span>Địa chỉ dự phòng<strong>{backup}</strong></span>
+            <FaArrowRight aria-hidden="true" />
+          </a>
+          <div className="notice-note"><FaNetworkWired aria-hidden="true" />Chỉ dùng địa chỉ dự phòng khi không truy cập được địa chỉ chính.</div>
+        </div>
+        <div className="notice-admin">
+          <button type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)} disabled={pending}>
+            <FaLock aria-hidden="true" /> Đóng thông báo dành cho quản trị viên
+          </button>
+          {expanded && (
+            <form onSubmit={unlock}>
+              <label htmlFor="notice-password">Mật khẩu quản trị viên</label>
+              <input id="notice-password" name="password" type="password" autoComplete="off" required autoFocus
+                readOnly={pending} aria-invalid={!!error} onChange={() => setError('')} />
+              <button type="submit" disabled={pending}>{pending ? 'Đang xác thực…' : 'Xác nhận'}</button>
+              {error && <span role="alert">{error}</span>}
+            </form>
+          )}
+        </div>
+      </article>
+    </main>
   );
 }
