@@ -218,7 +218,7 @@ const changePassword = async (req, res, next) => {
           role: user.role
         },
         process.env.JWT_SECRET || 'hospital_report_secret_key_2026',
-        { expiresIn: '30d' }
+        { expiresIn: '30d', ...(req.noticePass && { audience: 'migration-v1' }) }
       );
 
       return res.json({

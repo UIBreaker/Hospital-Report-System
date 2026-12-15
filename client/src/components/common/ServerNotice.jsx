@@ -28,8 +28,10 @@ export default function ServerNotice({ onUnlock }) {
         setError('Đã vượt quá số lần thử. Vui lòng thử lại sau một phút.');
       } else if ([400, 403].includes(response.status)) {
         setError('Mật khẩu chưa đúng. Vui lòng nhập lại.');
-      } else if (response.ok && (await response.json()).unlocked === true) {
-        onUnlock();
+      } else if (response.ok) {
+        const result = await response.json();
+        if (!result.unlocked || !result.pass) throw new Error();
+        onUnlock(result.pass);
         return;
       } else {
         throw new Error();

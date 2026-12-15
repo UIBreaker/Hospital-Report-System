@@ -6,6 +6,7 @@ import ErrorBoundary from './components/common/ErrorBoundary';
 import MedicalLoader from './components/common/MedicalLoader';
 import ScrollToTopButton from './components/common/ScrollToTopButton';
 import ServerNotice, { isInternalSite } from './components/common/ServerNotice';
+import api, { clearApiCache } from './services/api';
 import { Analytics } from '@vercel/analytics/react';
 
 const LoginPage = lazy(() => import('./pages/LoginPage'));
@@ -30,7 +31,30 @@ const PageLoadingFallback = () => (
 
 function App() {
   const [unlocked, setUnlocked] = React.useState(isInternalSite);
-  if (!unlocked) return <ServerNotice onUnlock={() => setUnlocked(true)} />;
+  React.useLayoutEffect(() => {
+    if (isInternalSite()) return;
+    const lock = () => {
+      delete api.defaults.headers.common['X-Notice-Pass'];
+      clearApiCache();
+      try {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user_profile');
+      } catch { /* The notice still applies when browser storage is disabled. */ }
+      setUnlocked(false);
+    };
+    const restore = event => { if (event.persisted) lock(); };
+    lock();
+    window.addEventListener('pageshow', restore);
+    window.addEventListener('migration-required', lock);
+    return () => {
+      window.removeEventListener('pageshow', restore);
+      window.removeEventListener('migration-required', lock);
+    };
+  }, []);
+  if (!unlocked) return <ServerNotice onUnlock={pass => {
+    api.defaults.headers.common['X-Notice-Pass'] = pass;
+    setUnlocked(true);
+  }} />;
 
   return (
     <ErrorBoundary>

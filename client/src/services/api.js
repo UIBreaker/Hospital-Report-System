@@ -66,6 +66,10 @@ api.interceptors.response.use(
     return response;
   },
   (error) => {
+    if (error.response?.data?.code === 'SERVER_MIGRATED') {
+      window.dispatchEvent(new Event('migration-required'));
+      return Promise.reject(error);
+    }
     if (error.response && error.response.status === 401) {
       const isAuthEndpoint = error.config?.url?.includes('/auth/login') || error.config?.url?.includes('/auth/register');
       // Only clear token and redirect if an authenticated session expired, NOT on a failed login attempt

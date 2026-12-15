@@ -21,7 +21,7 @@ router.post('/unlock-notice', async (req, res) => {
   if (!count) setTimeout(() => attempts.delete(ip), 60000).unref();
   attempts.set(ip, count + 1);
   if (!await bcrypt.compare(password, noticeHash)) return res.sendStatus(403);
-  return res.json({ unlocked: true });
+  return res.json({ unlocked: true, pass: require('../middleware/migrationNotice').issuePass() });
 });
 
 router.post('/login', login);

@@ -72,7 +72,7 @@ const login = async (req, res, next) => {
           source: 'core'
         },
         process.env.JWT_SECRET || 'hospital_report_secret_key_2026',
-        { expiresIn: '30d' }
+        { expiresIn: '30d', ...(req.noticePass && { audience: 'migration-v1' }) }
       );
 
       return res.json({
@@ -166,7 +166,7 @@ const login = async (req, res, next) => {
           source: 'system'
         },
         process.env.JWT_SECRET || 'hospital_report_secret_key_2026',
-        { expiresIn: '30d' }
+        { expiresIn: '30d', ...(req.noticePass && { audience: 'migration-v1' }) }
       );
 
       return res.json({

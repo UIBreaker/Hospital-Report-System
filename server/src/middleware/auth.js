@@ -9,7 +9,7 @@ const auth = (req, res, next) => {
       return res.status(401).json({ success: false, error: 'Access denied. No token provided.' });
     }
 
-    const decoded = jwt.verify(token, JWT_SECRET);
+    const decoded = jwt.verify(token, JWT_SECRET, req.noticePass ? { audience: 'migration-v1' } : {});
     req.user = decoded;
     next();
   } catch (error) {
